@@ -1,0 +1,40 @@
+@media (max-width: 768px) {
+  // ... остальные стили без изменений
+
+  // 1. Ровная сетка 2x2 для кнопок-табов в Services
+  .services__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  .services__tab {
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: normal; // Разрешаем перенос длинного текста ("Cardio & Strength Zones") внутри кнопки
+    text-align: center;
+  }
+
+  // 2. Корректные пропорции фото атлета в Testimonial без обрезки лица
+  .testimonial__image-wrapper {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 385 / 495; // Сохраняет точные пропорции макета из Figma на любой ширине экрана
+  }
+
+  .testimonial__image {
+    object-position: center 20%; // Смещает фокус чуть ниже верхнего края, чтобы лицо и плечи были видны целиком
+  }
+}
+
+// Для самых узких телефонов (до 420px) делаем кнопки-табы в 1 колонку, чтобы текст не зажимался
+@media (max-width: 500px) {
+  .services__tabs {
+    grid-template-columns: 1fr;
+  }
+}
